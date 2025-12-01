@@ -7,3 +7,9 @@ fun readDay(day: String): List<String> {
     val inputStream = {}.javaClass.getResourceAsStream("/day$day.txt")
     return inputStream!!.bufferedReader().readLines()
 }
+
+fun measure(block: () -> Unit) {
+    val begin = System.nanoTime()
+    block()
+    println("took ${(System.nanoTime() - begin) / 1000000000.0} seconds")
+}
