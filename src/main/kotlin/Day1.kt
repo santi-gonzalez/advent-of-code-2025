@@ -6,22 +6,25 @@ import Day1.Direction.RIGHT
 class Day1 {
     private val dial = Dial()
 
+    init {
+        measure { a(true) }
+        measure { b(true) }
+    }
+
     fun a(real: Boolean) { // 1097
         run(real)
-        println(dial.zerosStepped)
+        println("result A: ${dial.zerosStepped}")
     }
 
     fun b(real: Boolean) { // 7101
         run(real)
-        println(dial.zerosVisited)
+        println("result B: ${dial.zerosVisited}")
     }
 
     private fun run(real: Boolean) { // 7101
+        dial.reset()
         getInstructions(real).forEach { instruction ->
-            when (instruction.direction) {
-                LEFT -> dial.left(instruction.times)
-                RIGHT -> dial.right(instruction.times)
-            }
+            dial.input(instruction)
         }
     }
 
@@ -39,13 +42,28 @@ class Day1 {
     private fun getRawInstructions(real: Boolean) = if (real) readDay("1") else readTest("1")
 
     private class Dial {
-        var position = 50
+        var position = 0
         var zerosVisited = 0
         var zerosStepped = 0
 
-        fun left(times: Int) {
-            val wholeTurns = times / 100
-            val remainder = times % 100
+        fun reset(start: Int = 50) {
+            position = start
+            zerosVisited = 0
+            zerosStepped = 0
+        }
+
+        fun input(instruction: Instruction) {
+            val wholeTurns = instruction.times / 100
+            val remainder = instruction.times % 100
+            when (instruction.direction) {
+                LEFT -> turnLeft(wholeTurns, remainder)
+                RIGHT -> turnRight(wholeTurns, remainder)
+            }
+            if (position >= 100) position -= 100
+            if (position == 0) zerosStepped++
+        }
+
+        fun turnLeft(wholeTurns: Int, remainder: Int) {
             if (position == 0) {
                 position = 100 - remainder
                 zerosVisited += wholeTurns
@@ -56,13 +74,9 @@ class Day1 {
                 position = 100 - (remainder - position)
                 zerosVisited += wholeTurns + 1
             }
-            if (position >= 100) position -= 100
-            if (position == 0) zerosStepped++
         }
 
-        fun right(times: Int) {
-            val wholeTurns = times / 100
-            val remainder = times % 100
+        fun turnRight(wholeTurns: Int, remainder: Int) {
             if (remainder < 100 - position) {
                 position += remainder
                 zerosVisited += wholeTurns
@@ -70,8 +84,6 @@ class Day1 {
                 position += remainder
                 zerosVisited += wholeTurns + 1
             }
-            if (position >= 100) position -= 100
-            if (position == 0) zerosStepped++
         }
     }
 
