@@ -11,12 +11,12 @@ class Day1 {
         measure { b(true) }
     }
 
-    fun a(real: Boolean) { // 1097
+    fun a(real: Boolean) { // 1097 (0.026467208 seconds)
         run(real)
         println("result A: ${dial.zerosStepped}")
     }
 
-    fun b(real: Boolean) { // 7101
+    fun b(real: Boolean) { // 7101 (0.00255375 seconds)
         run(real)
         println("result B: ${dial.zerosVisited}")
     }
