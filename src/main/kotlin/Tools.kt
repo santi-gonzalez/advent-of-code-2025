@@ -13,3 +13,54 @@ fun measure(block: () -> Unit) {
     block()
     println("took ${(System.nanoTime() - begin) / 1000000000.0} seconds")
 }
+
+inline fun Pair<Int, Int>.forEachNeighbour(block: (x: Int, y: Int) -> Unit) {
+    forEachNeighbour(first, second, block)
+}
+
+inline fun forEachNeighbour(x: Int, y: Int, block: (x: Int, y: Int) -> Unit) {
+    listOf(
+        x - 1 to y - 1,
+        x - 1 to y + 0,
+        x - 1 to y + 1,
+        x + 0 to y - 1,
+        x + 0 to y + 1,
+        x + 1 to y - 1,
+        x + 1 to y + 0,
+        x + 1 to y + 1,
+    ).forEach { (x, y) ->
+        block(x, y)
+    }
+}
+
+data class Board<Tile>(val lines: List<String>, val transform: (char: Char) -> Tile) {
+
+    private val rows: MutableList<MutableList<Tile>> =
+        lines.map { line -> line.map { char -> transform(char) }.toMutableList() }.toMutableList()
+
+    fun size() = rows.size
+
+    operator fun get(x: Int, y: Int): Tile = rows[y][x]
+
+    fun getOrNull(x: Int, y: Int): Tile? = try {
+        rows[y][x]
+    } catch (_: IndexOutOfBoundsException) {
+        null
+    }
+
+    fun row(y: Int): List<Tile> = rows[y]
+
+    fun column(x: Int): List<Tile> = rows.map { it[x] }
+
+    fun replace(new: Tile, x: Int, y: Int) {
+        rows[y][x] = new
+    }
+
+    fun forEachTile(block: (tile: Tile, x: Int, y: Int) -> Unit) {
+        rows.forEachIndexed { y, row ->
+            row.forEachIndexed { x, tile ->
+                block(tile, x, y)
+            }
+        }
+    }
+}

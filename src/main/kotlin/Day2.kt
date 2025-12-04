@@ -6,11 +6,11 @@ class Day2 {
         measure { b(true) }
     }
 
-    fun a(real: Boolean) { // 31000881061 (0.028076875 seconds)
+    private fun a(real: Boolean) { // 31000881061 (0.028076875 seconds)
         println("result A: ${run(real, true)}")
     }
 
-    fun b(real: Boolean) { // 46769308485 (0.875247459 seconds)
+    private fun b(real: Boolean) { // 46769308485 (0.875247459 seconds)
         println("result B: ${run(real, false)}")
     }
 

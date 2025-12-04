@@ -1,3 +1,3 @@
 fun main() {
-    Day3()
+    Day4()
 }
