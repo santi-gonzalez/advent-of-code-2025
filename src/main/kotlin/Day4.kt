@@ -1,13 +1,16 @@
+import tools.Board
+import tools.forEachNeighbour
+import tools.measure
+import tools.readDay
+
 class Day4 {
     init {
-        measure { println("result A: ${run(readDay("4"), false)}") }
-        measure { println("result B: ${run(readDay("4"), true)}") }
+        measure { println("result A: ${run(readDay("4"), false)}") } // 1395 (0.039228417 seconds)
+        measure { println("result B: ${run(readDay("4"), true)}") } // 8451 (0.048392583 seconds)
     }
 
-    // A: 1395 (0.039228417 seconds)
-    // B: 8451 (0.048392583 seconds)
     private fun run(lines: List<String>, removeCrates: Boolean): String {
-        val board: Board<PaperTile> = Board(lines) { PaperTile(isEmpty = it == '.') }
+        val board: Board<PaperTile> = Board(lines) { char, _, _ -> PaperTile(isEmpty = char == '.') }
         var totalAccessible = 0
         var accessible: Int
         do {

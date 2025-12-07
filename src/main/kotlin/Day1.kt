@@ -2,26 +2,29 @@
 
 import Day1.Direction.LEFT
 import Day1.Direction.RIGHT
+import tools.measure
+import tools.readDay
+import tools.readTest
 
 class Day1 {
     private val dial = Dial()
 
     init {
-        measure { a(true) }
-        measure { b(true) }
+        measure { a(true) } // 1097 (0.026467208 seconds)
+        measure { b(true) } // 7101 (0.00255375 seconds)
     }
 
-    private fun a(real: Boolean) { // 1097 (0.026467208 seconds)
+    private fun a(real: Boolean) {
         run(real)
         println("result A: ${dial.zerosStepped}")
     }
 
-    private fun b(real: Boolean) { // 7101 (0.00255375 seconds)
+    private fun b(real: Boolean) {
         run(real)
         println("result B: ${dial.zerosVisited}")
     }
 
-    private fun run(real: Boolean) { // 7101
+    private fun run(real: Boolean) {
         dial.reset()
         getInstructions(real).forEach { instruction ->
             dial.input(instruction)

@@ -1,16 +1,19 @@
+import tools.measure
+import tools.readDay
+import tools.readTest
 import kotlin.math.pow
 
 class Day2 {
     init {
-        measure { a(true) }
-        measure { b(true) }
+        measure { a(true) } // 31000881061 (0.028076875 seconds)
+        measure { b(true) } // 46769308485 (0.875247459 seconds)
     }
 
-    private fun a(real: Boolean) { // 31000881061 (0.028076875 seconds)
+    private fun a(real: Boolean) {
         println("result A: ${run(real, true)}")
     }
 
-    private fun b(real: Boolean) { // 46769308485 (0.875247459 seconds)
+    private fun b(real: Boolean) {
         println("result B: ${run(real, false)}")
     }
 

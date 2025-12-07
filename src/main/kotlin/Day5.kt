@@ -1,3 +1,7 @@
+import tools.contains
+import tools.measure
+import tools.merge
+import tools.readDay
 import java.math.BigInteger
 
 class Day5 {

@@ -1,14 +1,17 @@
+import tools.measure
+import tools.readDay
+
 class Day3 {
     init {
-        measure { println("result A: ${runA(readDay("3"))}") }
-        measure { println("result B: ${runB(readDay("3"))}") }
+        measure { println("result A: ${runA(readDay("3"))}") } // 17432 (0.021819583 seconds)
+        measure { println("result B: ${runB(readDay("3"))}") } // 173065202451341 (0.023632125 seconds)
     }
 
-    private fun runA(lines: List<String>): Long { // 17432 (0.021819583 seconds)
+    private fun runA(lines: List<String>): Long {
         return lines.sumOf { findMaxJoltage2(it, 2) }
     }
 
-    private fun runB(lines: List<String>): Long { // 173065202451341 (0.023632125 seconds)
+    private fun runB(lines: List<String>): Long {
         return lines.sumOf { findMaxJoltage2(it, 12) }
     }
 

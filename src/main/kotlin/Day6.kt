@@ -1,3 +1,6 @@
+import tools.measure
+import tools.readDay
+
 class Day6 {
     init {
         measure { println("result A: ${runA(readDay("6"))}") } // 5552221122013 (0.028765042 seconds)
