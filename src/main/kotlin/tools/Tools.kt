@@ -15,3 +15,5 @@ fun measure(block: () -> Unit) {
     block()
     println("took ${(System.nanoTime() - begin) / 1000000000.0} seconds")
 }
+
+data class Point3d(val x: Double, val y: Double, val z: Double)
