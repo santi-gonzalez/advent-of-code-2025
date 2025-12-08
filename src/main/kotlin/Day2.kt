@@ -5,8 +5,10 @@ import kotlin.math.pow
 
 class Day2 {
     init {
+        println("Day 2")
         measure { a(true) } // 31000881061 (0.028076875 seconds)
         measure { b(true) } // 46769308485 (0.875247459 seconds)
+        println()
     }
 
     private fun a(real: Boolean) {

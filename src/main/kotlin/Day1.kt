@@ -10,8 +10,10 @@ class Day1 {
     private val dial = Dial()
 
     init {
+        println("Day 1")
         measure { a(true) } // 1097 (0.026467208 seconds)
         measure { b(true) } // 7101 (0.00255375 seconds)
+        println()
     }
 
     private fun a(real: Boolean) {

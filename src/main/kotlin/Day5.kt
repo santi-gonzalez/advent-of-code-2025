@@ -6,8 +6,10 @@ import java.math.BigInteger
 
 class Day5 {
     init {
+        println("Day 5")
         measure { println("result A: ${runA(readDay("5"))}") } // 681 (0.033692458 seconds)
         measure { println("result B: ${runB(readDay("5"))}") } // 348820208020395 (0.001865458 seconds)
+        println()
     }
 
     private fun runA(lines: List<String>): String {

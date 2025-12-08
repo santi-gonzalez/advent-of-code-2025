@@ -5,8 +5,10 @@ import tools.readDay
 
 class Day4 {
     init {
+        println("Day 4")
         measure { println("result A: ${run(readDay("4"), false)}") } // 1395 (0.039228417 seconds)
         measure { println("result B: ${run(readDay("4"), true)}") } // 8451 (0.048392583 seconds)
+        println()
     }
 
     private fun run(lines: List<String>, removeCrates: Boolean): String {

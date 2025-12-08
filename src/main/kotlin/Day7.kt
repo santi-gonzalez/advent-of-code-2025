@@ -4,8 +4,10 @@ import tools.readDay
 
 class Day7 {
     init {
+        println("Day 7")
         measure { println("result A: ${runA(readDay("7"))}") } // 1687 (0.025489542 seconds)
         measure { println("result B: ${runB(readDay("7"))}") } // 390684413472684 (0.009588375 seconds)
+        println()
     }
 
     private fun runA(lines: List<String>): String = run(lines).first.toString()
