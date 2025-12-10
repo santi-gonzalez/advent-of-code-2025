@@ -1,6 +1,9 @@
 package tools
 
-data class Board<Tile>(val lines: List<String>, val transform: (char: Char, x: Int, y: Int) -> Tile) {
+class Board<Tile>(lines: List<String>, transform: (char: Char, x: Int, y: Int) -> Tile) {
+
+    constructor(size: Int, transform: (char: Char, x: Int, y: Int) -> Tile) :
+            this(lines = listOf<String>(*strings(size)), transform = transform)
 
     private val rows: MutableList<MutableList<Tile>> =
         lines.mapIndexed { indexL, line ->
@@ -10,6 +13,8 @@ data class Board<Tile>(val lines: List<String>, val transform: (char: Char, x: I
         }.toMutableList()
 
     fun size() = rows.size
+
+    fun isInBounds(x: Int, y: Int): Boolean = x >= 0 && x < size() && y >= 0 && y < size()
 
     operator fun get(x: Int, y: Int): Tile = rows[y][x]
 
@@ -37,5 +42,12 @@ data class Board<Tile>(val lines: List<String>, val transform: (char: Char, x: I
 
     fun print() {
         rows.forEach { row -> row.forEach { char -> print("$char ") }; println() }; println()
+    }
+
+    private companion object {
+        private fun strings(size: Int): Array<String> = mutableListOf<String>().apply {
+            val line = ".".repeat(size)
+            repeat(size) { add(line) }
+        }.toTypedArray()
     }
 }

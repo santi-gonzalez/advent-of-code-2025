@@ -1,7 +1,4 @@
-import tools.Point3d
-import tools.measure
-import tools.readDay
-import tools.readTest
+import tools.*
 import kotlin.math.max
 
 class Day8 {
@@ -140,13 +137,6 @@ class Day8 {
         }
         count.sortBy { -it }
         return count
-    }
-
-    private fun distance(box1: Point3d, box2: Point3d): Double {
-        val dx = box1.x - box2.x
-        val dy = box1.y - box2.y
-        val dz = box1.z - box2.z
-        return kotlin.math.sqrt(dx * dx + dy * dy + dz * dz)
     }
 
     private companion object {
